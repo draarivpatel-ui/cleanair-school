@@ -90,3 +90,9 @@ test('print integrity: wide verification tables unclip and fit the page', () => 
   assert.match(print, /\.data-table\s*\{\s*min-width:\s*0;/);
   assert.match(print, /\.data-table th,\s*\.data-table td\s*\{[^}]*white-space:\s*normal;/);
 });
+
+test('demo ffprobe frame-rate reporting never evaluates stream-controlled text', () => {
+  const source = read('scripts/record-demo.mjs');
+  assert.equal(/\beval\s*\(/.test(source), false);
+  assert.match(source, /function frameRateNumber\(value\)/);
+});

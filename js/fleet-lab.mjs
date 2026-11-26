@@ -328,7 +328,9 @@ export function evaluateFleetLab(stateInput) {
       : fleetUnitsFor5Ach(strategy, state);
     const configuredCount = isFleet ? unitsFor5 : 0;
 
-    const fresh = evaluateClassroomAir(engineInputFor(strategy, state, { cleanerCount: configuredCount }));
+    const fresh = evaluateClassroomAir(engineInputFor(strategy, state, {
+      cleanerCount: configuredCount, daysSinceReplacement: 0, filterLoadFraction: 0,
+    }));
     const eol = evaluateClassroomAir(engineInputFor(strategy, state, {
       cleanerCount: configuredCount, applyDerates: true, filterLoadFraction: 1,
     }));

@@ -397,6 +397,18 @@ test('model: clean ACH ordering baseline < merv13 < fleets at fresh filters', ()
   assert.ok(get('hybrid-merv13-cr') >= 5.0);
 });
 
+test('model: fresh ACH is measured with a fresh filter even when state carries an old filter', () => {
+  const fresh0 = evaluateFleetLab({ filterAgeDays: 0, applyDerates: true });
+  const aged = evaluateFleetLab({ filterAgeDays: 3650, applyDerates: true });
+  for (const id of ['cr-box-fleet', 'classroom-hepa-fleet', 'hybrid-merv13-cr']) {
+    const a = fresh0.strategies.find((s) => s.id === id);
+    const b = aged.strategies.find((s) => s.id === id);
+    assert.equal(b.filterLoadFraction, 0, `${id} fresh row must not carry the aged-filter load`);
+    assert.equal(b.deliveredCleanAch, a.deliveredCleanAch, `${id} fresh ACH changed with filter age`);
+    assert.ok(b.eolCleanAch <= b.deliveredCleanAch, `${id} end-of-life exceeds fresh`);
+  }
+});
+
 test('model: filter age raises sized unit count only when derates are applied', () => {
   const fresh = evaluateFleetLab({ filterAgeDays: 0, applyDerates: true });
   const aged = evaluateFleetLab({ filterAgeDays: 3650, applyDerates: true });
