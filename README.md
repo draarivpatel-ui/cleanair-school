@@ -2,7 +2,7 @@
 
 **US EPA 2024 NowCast AQI school outdoor-activity planner and ASHRAE 241 classroom CADR ventilation sizer, with a one-click wildfire classroom intervention demo.**
 
-Live: `https://aariv.me/cleanair-school/`
+Live: `https://aariv.xyz/cleanair-school/`
 
 CleanAirSchool helps school nurses, teachers, coaches, and families turn raw hourly PM2.5 readings into clear outdoor recess/PE decisions, ASHRAE 241 classroom air-cleaner sizing, cost-per-CADR comparisons, and bilingual English/Spanish parent notices. Every displayed result is a labeled **modeled engineering projection**. No live sensor feed, medical diagnosis, school pilot, purchase, or measured outcome is claimed.
 
