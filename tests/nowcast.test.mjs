@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { computeEpaNowCast } from '../js/air-engine.mjs';
+import { parseHourlySeries, computeEpaNowCast } from '../js/air-engine.mjs';
 
 test('NowCast: empty or non-array input returns null', () => {
   assert.equal(computeEpaNowCast([]), null);
@@ -16,6 +16,18 @@ test('NowCast: requires at least two valid of the latest three hours', () => {
   assert.equal(computeEpaNowCast([NaN, NaN, 15]), null);
   assert.ok(computeEpaNowCast([15, 16, null]));
   assert.ok(computeEpaNowCast([null, 16, 17]));
+});
+
+test('NowCast hourly text preserves internal gaps and ignores trailing separators', () => {
+  assert.deepEqual(parseHourlySeries('12, 13.5, 14'), [12, 13.5, 14]);
+  assert.deepEqual(parseHourlySeries('40, , 42, n/a, -3, 44'), [40, null, 42, null, null, 44]);
+  assert.deepEqual(parseHourlySeries('40, 42, 44, '), [40, 42, 44]);
+  assert.deepEqual(parseHourlySeries('40, 42, 44,,'), [40, 42, 44]);
+  assert.deepEqual(parseHourlySeries(''), [null]);
+  assert.deepEqual(
+    computeEpaNowCast(parseHourlySeries('10, 20, 30,')),
+    computeEpaNowCast([10, 20, 30]),
+  );
 });
 
 test('NowCast: steady series returns the concentration with weight 1', () => {

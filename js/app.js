@@ -1,5 +1,5 @@
 import {
-  computeEpaNowCast, evaluateClassroomAir, buildSchoolGuidance,
+  parseHourlySeries, computeEpaNowCast, evaluateClassroomAir, buildSchoolGuidance,
   compareCleanerOptions, schoolBudgetProjection,
 } from './air-engine.mjs';
 import { SCHOOL_PRESETS } from './scenarios.mjs';
@@ -169,12 +169,7 @@ function loadPreset(id) {
 }
 
 function readInputsAndCompute() {
-  const parsed = els.hourlyInput.value.split(',').map((s) => {
-    const t = s.trim();
-    if (t === '') return null;
-    const n = Number(t);
-    return Number.isFinite(n) && n >= 0 ? n : null;
-  });
+  const parsed = parseHourlySeries(els.hourlyInput.value);
   if (parsed.filter((n) => n !== null).length >= 2) {
     state.preset.hourlyPm25 = parsed;
     state.hourlyWarn = parsed.some((n) => n === null)

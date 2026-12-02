@@ -60,6 +60,15 @@ export function finiteOr(value, fallback) {
   return Number.isFinite(n) ? n : fallback;
 }
 
+export function parseHourlySeries(text) {
+  return String(text ?? '').replace(/[\s,]+$/, '').split(',').map((part) => {
+    const trimmed = part.trim();
+    if (trimmed === '') return null;
+    const value = Number(trimmed);
+    return Number.isFinite(value) && value >= 0 ? value : null;
+  });
+}
+
 /**
  * Compute US EPA 2024 PM2.5 AQI from concentration (ug/m3, truncated to 0.1).
  * Non-finite or negative inputs are treated as 0 with inputValid: false.
