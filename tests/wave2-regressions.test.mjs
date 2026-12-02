@@ -151,7 +151,8 @@ test('wave2-dom: hourly field has no decimal-only keyboard mode and label docume
 });
 
 test('wave2-dom: app preserves blank hourly entries as missing hours and warns', () => {
-  assert.match(appJs, /if \(t === ''\) return null/);
+  assert.match(appJs, /parseHourlySeries, computeEpaNowCast/);
+  assert.match(appJs, /parseHourlySeries\(els\.hourlyInput\.value\)/);
   assert.match(appJs, /count as missing hours/);
   assert.match(appJs, /at least 2 valid PM2\.5 numbers/);
 });
