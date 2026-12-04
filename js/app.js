@@ -9,6 +9,7 @@ const state = {
   preset: structuredClone(SCHOOL_PRESETS[0]),
   lastOutput: null,
   demoActive: true,
+  judgeDemoActive: false,
   hourlyWarn: '',
   chart: null,
 };
@@ -57,6 +58,10 @@ const els = {
   heroIndoorAqi: document.getElementById('hero-indoor-aqi'),
   heroIndoorPm: document.getElementById('hero-indoor-pm'),
   heroStatus: document.getElementById('hero-status'),
+  judgeProof: document.getElementById('judge-proof'),
+  judgeMetrics: document.getElementById('judge-proof-metrics'),
+  judgeVerdict: document.getElementById('judge-proof-verdict'),
+  judgeWarnings: document.getElementById('judge-proof-warnings'),
   heroScale: document.getElementById('hero-scale'),
   heroMarkOut: document.getElementById('hero-mark-out'),
   heroMarkIn: document.getElementById('hero-mark-in'),
@@ -140,17 +145,25 @@ function init() {
   loadPreset(SCHOOL_PRESETS[0].id);
 }
 
-function runDemo() {
+function runDemo(event) {
   state.demoActive = true;
+  state.judgeDemoActive = true;
+  els.deratesToggle.checked = false;
+  els.filterDays.value = '0';
   loadPreset(SCHOOL_PRESETS[0].id);
   els.heroStatus.textContent =
     'Demo running: outdoor smoke spike loaded. Indoor values are modeled steady states with one Corsi-Rosenthal box. No school pilot is claimed.';
-  document.getElementById('workspace').scrollIntoView();
+  if (event.currentTarget === els.btnHeroDemo) {
+    els.judgeProof.scrollIntoView({ block: 'nearest' });
+  } else {
+    document.getElementById('workspace').scrollIntoView();
+  }
 }
 
 function loadPreset(id) {
   const found = SCHOOL_PRESETS.find((p) => p.id === id) || SCHOOL_PRESETS[0];
   state.preset = structuredClone(found);
+  state.hourlyWarn = '';
   els.presetSelect.value = found.id;
   els.presetSubtitle.textContent = found.subtitle;
   els.hourlyInput.value = found.hourlyPm25.join(', ');
@@ -224,6 +237,11 @@ function blankResults(message) {
   for (const v of [els.kpiOutdoorAqi, els.kpiIndoorPm, els.kpiAch, els.kpiCfmPerson]) setCardState(v, {});
   els.inputStatus.textContent = state.hourlyWarn || message;
   els.heroStatus.textContent = message;
+  if (state.judgeDemoActive) {
+    els.judgeMetrics.textContent = `Model proof unavailable. ${message}`;
+    els.judgeVerdict.textContent = '';
+    els.judgeWarnings.textContent = state.hourlyWarn;
+  }
 }
 
 function recompute() {
@@ -303,6 +321,16 @@ function recompute() {
   renderDecayChart(baseline.trajectory, upgraded.trajectory);
   renderComparison(roomInput);
   renderBudget();
+  if (state.judgeDemoActive) {
+    els.judgeMetrics.textContent =
+      `Current model at outdoor AQI ${nowCast.beyondIndex ? '500+' : nowCast.aqi}. ` +
+      `Indoor PM2.5 is ${baseline.steadyStatePm25} ug/m3 without portable filtration ` +
+      `and ${upgraded.steadyStatePm25} ug/m3 with the selected setup.`;
+    els.judgeVerdict.textContent =
+      `${upgraded.deliveredCleanAch} clean-air ACH (${upgraded.meets5Ach ? 'meets' : 'below'} the 5 ACH target). ` +
+      `${upgraded.cfmPerPerson} CFM/person (${upgraded.meetsAshrae241 ? 'meets' : 'below'} the ASHRAE 241 target of 40).`;
+    els.judgeWarnings.textContent = statusNotes.slice(upgraded.valid ? 1 : 0).join(' ');
+  }
 }
 
 // Round axis maximum and step (1, 2, 2.5, 5 x 10^n) so ticks read as plain numbers.

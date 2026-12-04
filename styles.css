@@ -115,6 +115,12 @@ body {
 .h1-accent { color: var(--accent); }
 .hero-lede { margin: 0 0 20px; font-size: clamp(1rem, 1.3vw, 1.12rem); max-width: 58ch; color: var(--ink-muted); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.judge-proof { margin-top: 18px; padding: 16px; border: 1px solid var(--border-strong); border-radius: 12px; background: var(--surface); color: var(--ink); overflow-wrap: anywhere; }
+.judge-proof h2 { margin: 0 0 10px; font-size: 1rem; }
+.judge-proof p { margin: 8px 0 0; font-size: 0.9rem; font-variant-numeric: tabular-nums; }
+.judge-proof p:empty { display: none; }
+.judge-proof .judge-proof-verdict { font-weight: 700; }
+.judge-proof .judge-proof-note { color: var(--ink-muted); font-size: 0.82rem; }
 .hero-status { margin: 16px 0 0; font-size: 0.85rem; color: var(--ink-muted); max-width: 64ch; }
 .hero-visual {
   min-width: 0;
@@ -401,10 +407,11 @@ body {
   .hero { padding: 20px 16px 24px; gap: 16px; }
   .hero-copy { display: contents; }
   .hero h1 { order: 1; font-size: 1.85rem; max-width: 17ch; margin: 0; }
-  .hero-visual { order: 2; padding: 16px 14px 12px; gap: 12px; }
-  .hero-lede { order: 3; margin: 0; font-size: 0.98rem; }
-  .hero-actions { order: 4; }
+  .hero-visual { order: 6; padding: 16px 14px 12px; gap: 12px; }
+  .hero-lede { order: 2; margin: 0; font-size: 0.98rem; }
+  .hero-actions { order: 3; }
   .hero-actions .btn { flex: 1 1 100%; }
+  .judge-proof { order: 4; margin: 0; }
   .hero-status { order: 5; margin: 0; }
   .hero-readings { gap: 8px; }
   .hero-arrow { font-size: 1.5rem; padding-top: 28px; }

@@ -30,10 +30,17 @@
     <section class="hero" data-hero aria-labelledby="hero-title">
       <div class="hero-copy">
         <h1 id="hero-title">Wildfire smoke outside. <span class="h1-accent">Clean air inside.</span> The answer in 30 seconds.</h1>
-        <p class="hero-lede">One click loads a real-shaped morning smoke spike, then models the classroom response: outdoor AQI, indoor PM2.5 decay, filter options, and the cost per student. Every number is a labeled engineering projection.</p>
+        <p class="hero-lede">Schools facing wildfire smoke need to know how much classroom filtration helps and where clean-air targets still fall short.</p>
         <div class="hero-actions">
-          <button type="button" id="btn-hero-demo" class="btn btn-hero"><svg class="btn-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M6.5 4.5v11l9-5.5z" fill="currentColor"/></svg>Run the classroom intervention demo</button>
+          <button type="button" id="btn-hero-demo" class="btn btn-hero" aria-controls="judge-proof"><svg class="btn-icon" viewBox="0 0 20 20" aria-hidden="true" focusable="false"><path d="M6.5 4.5v11l9-5.5z" fill="currentColor"/></svg>Run 30s Judge Demo</button>
           <a class="btn btn-ghost" href="#workspace">Explore the model</a>
+        </div>
+        <div id="judge-proof" class="judge-proof no-print" role="status" aria-live="polite" aria-atomic="true" aria-labelledby="judge-proof-title">
+          <h2 id="judge-proof-title">Classroom model proof</h2>
+          <p id="judge-proof-metrics">Run the demo to compare the same classroom with and without portable filtration.</p>
+          <p id="judge-proof-verdict" class="judge-proof-verdict"></p>
+          <p id="judge-proof-warnings" class="judge-proof-note"></p>
+          <p class="judge-proof-note">The demo uses synthetic smoke. Results are modeled steady states, not measurements or a declaration of safety.</p>
         </div>
         <p id="hero-status" class="hero-status" role="status" aria-live="polite">Modeled scenario: wildfire smoke plume arriving before morning recess. No school pilot is claimed.</p>
       </div>
